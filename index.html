@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trecho do Vídeo</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Arial;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh}
+#player{width:min(960px,90vw);aspect-ratio:16/9}
+#msg{display:none;margin-top:16px}
+button{padding:10px 18px;font-size:16px}
+</style></head><body>
+<div id="player"></div>
+<div id="msg"><p>Fim do trecho.</p><button onclick="restart()">Assistir novamente</button></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player,timer;
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{
+   videoId:'nvnQpR8bE0o',
+   playerVars:{start:74,rel:0},
+   events:{onReady:e=>e.target.playVideo(),onStateChange:onState}
+ });
+}
+function onState(e){
+ if(e.data===YT.PlayerState.PLAYING){
+   clearInterval(timer);
+   timer=setInterval(()=>{
+    if(player.getCurrentTime()>=144){
+      clearInterval(timer);
+      player.pauseVideo();
+      document.getElementById('msg').style.display='block';
+    }
+   },100);
+ }
+}
+function restart(){
+ document.getElementById('msg').style.display='none';
+ player.seekTo(74,true);
+ player.playVideo();
+}
+</script></body></html>
